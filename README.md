@@ -7,7 +7,7 @@ Flask-based Ayurveda e-commerce demo with product browsing, cart, checkout, orde
 - **Cart & checkout**: Add to bag, adjust quantities, checkout with address + payment method summary, and see an order confirmation screen.
 - **User accounts**: Sign up, log in, log out, and view basic order history and tracking.
 - **Admin dashboard**: Simple password-protected admin page listing recent orders.
-- **Consultation**: Consultation form that redirects to WhatsApp with a pre-filled message to `7447389844`.
+- **Consultation**: Consultation form that redirects to WhatsApp with a pre-filled message to the Ayurveda support number.
 
 ### Tech Stack
 - **Backend**: Python, Flask
@@ -65,5 +65,5 @@ Then open `http://127.0.0.1:5000/` in your browser.
 - **Login / Signup**: `/login`, `/signup`
 - **Profile & Orders**: `/profile`, `/track_order/<order_id>`
 - **Admin**: `/admin/login`, `/admin/orders`
-- **Consultation**: `/consultation` (submits to WhatsApp at `7447389844`)
+- **Consultation**: `/consultation` (submits to WhatsApp with a pre-filled consultation message)
 
