@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | ನೀರಾ_ayu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="background-color: #f4f1ea; padding: 40px;">
+
+    <h1 style="color: #4a5d4e; text-align: center;">Incoming Orders Dashboard</h1>
+    
+    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #4a5d4e; color: white; text-align: left;">
+                    <th style="padding: 12px;">ID</th>
+                    <th style="padding: 12px;">Customer Name</th>
+                    <th style="padding: 12px;">Phone</th>
+                    <th style="padding: 12px;">Address (Taluka/District)</th>
+                    <th style="padding: 12px;">Amount</th>
+                    <th style="padding: 12px;">Payment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px;">#{{ order.id }}</td>
+                    <td style="padding: 12px;">{{ order.customer_name }}</td>
+                    <td style="padding: 12px;">{{ order.phone }}</td>
+                    <td style="padding: 12px;">{{ order.street }}, {{ order.taluka }}, {{ order.district }}</td>
+                    <td style="padding: 12px;">₹{{ order.total_amount }}</td>
+                    <td style="padding: 12px;"><strong>{{ order.payment_method }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div style="text-align: right; margin-bottom: 20px;">
+    <span style="margin-right: 15px; color: #666;">Admin: <strong>Beed_Manager</strong></span>
+    <a href="/admin/logout" style="background-color: #d35400; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+        LOGOUT
+    </a>
+    </div>
+
+    <p style="text-align: center; margin-top: 20px;">
+        <a href="/" style="color: #4a5d4e; text-decoration: none;">← Back to Shop</a>
+    </p>
+</body>
+</html>

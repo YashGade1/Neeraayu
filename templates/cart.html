@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Selection | ನೀರಾ_ayu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="{{ url_for('index') }}">ನೀರಾ_ayu</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">SHOP</a></li>
+                <li><a href="/consultation">CONSULTATION</a></li>
+                <li><a href="/about">ABOUT</a></li>
+            </ul>
+            <div class="nav-utility">
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('user_profile') }}" class="nav-item">Hi, {{ session['user_name'] }}</a>
+                    <a href="{{ url_for('logout') }}" class="nav-item">LOGOUT</a>
+                {% else %}
+                    <a href="{{ url_for('user_login') }}" class="nav-item">LOGIN</a>
+                {% endif %}
+                <a href="{{ url_for('view_cart') }}" class="cart-icon">BAG <span>({{ cart_count }})</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        <h1>Your Selection</h1>
+
+        {% if not products %}
+            <div class="cart-empty">
+                <p>Your bag is currently empty.</p>
+                <a href="{{ url_for('index') }}" class="add-btn btn-inline">Return to Shop</a>
+            </div>
+        {% else %}
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th class="text-center">Quantity</th>
+                        <th class="text-right">Price</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in products %}
+                    <tr>
+                        <td>
+                            <strong>{{ item.name }}</strong><br>
+                            <small class="product-meta">{{ item.dosha_type }}</small>
+                        </td>
+                        <td class="text-center">
+                            <div class="qty-controls">
+                                <a href="{{ url_for('update_quantity', product_id=item.id, action='decrease') }}" class="qty-btn">−</a>
+                                <span class="qty-badge">{{ item.quantity }}</span>
+                                <a href="{{ url_for('update_quantity', product_id=item.id, action='increase') }}" class="qty-btn">+</a>
+                            </div>
+                        </td>
+                        <td class="text-right">
+                            ₹{{ "%.2f"|format(item.subtotal) }}
+                        </td>
+                        <td class="text-center">
+                            <a href="{{ url_for('remove_from_cart', product_id=item.id) }}" class="remove-link">✕</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="total-section">
+                <span class="grand-total">Grand Total:</span>
+                <span class="grand-amount">₹{{ "%.2f"|format(total) }}</span>
+                <br><br>
+                <a href="{{ url_for('checkout') }}" class="add-btn btn-full" style="text-decoration: none; display: block; text-align: center;">
+                    Proceed to Checkout
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Order | ನೀರಾ_ayu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="background-color: #fdfaf5;">
+
+    <div class="auth-container" style="max-width: 700px; margin: 50px auto;">
+        <h2 style="color: #4a5d4e; text-align: center;">Order Tracking</h2>
+        <p style="text-align: center; color: #666;">Order #{{ order.id }}</p>
+
+        <div class="tracking-progress" style="display: flex; justify-content: space-between; margin: 40px 0; position: relative;">
+            <div style="text-align: center; flex: 1;">
+                <div style="width: 30px; height: 30px; background: #4a5d4e; border-radius: 50%; margin: 0 auto; color: white; line-height: 30px;">1</div>
+                <p style="font-size: 0.8rem; font-weight: bold;">Placed</p>
+            </div>
+            <div style="text-align: center; flex: 1;">
+                <div style="width: 30px; height: 30px; background: {{ '#4a5d4e' if order.status != 'Placed' else '#ccc' }}; border-radius: 50%; margin: 0 auto; color: white; line-height: 30px;">2</div>
+                <p style="font-size: 0.8rem;">Shipped</p>
+            </div>
+            <div style="text-align: center; flex: 1;">
+                <div style="width: 30px; height: 30px; background: {{ '#4a5d4e' if order.status == 'Delivered' else '#ccc' }}; border-radius: 50%; margin: 0 auto; color: white; line-height: 30px;">3</div>
+                <p style="font-size: 0.8rem;">Delivered</p>
+            </div>
+        </div>
+
+        <div style="border-top: 1px solid #e0d8c3; padding-top: 20px;">
+            <p><strong>Current Status:</strong> <span class="dosha-tag">{{ order.status }}</span></p>
+            <p><strong>Shipping To:</strong> {{ order.street }}, {{ order.taluka }}, {{ order.district }}</p>
+            <p><strong>Estimated Arrival:</strong> 3-5 Working Days</p>
+        </div>
+
+        <a href="/" class="add-btn" style="display: block; text-align: center; text-decoration: none; margin-top: 30px;">CONTINUE SHOPPING</a>
+    </div>
+
+</body>
+</html>

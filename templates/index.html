@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ನೀರಾ_ayurved</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="{{ url_for('index') }}">ನೀರಾ_ayu</a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">SHOP</a></li>
+                <li><a href="/consultation">CONSULTATION</a></li>
+                <li><a href="/about">ABOUT</a></li>
+            </ul>
+
+            <div class="nav-utility">
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('user_profile') }}" class="nav-item">Hi, {{ session['user_name'] }}</a>
+                    <a href="{{ url_for('logout') }}" class="nav-item">LOGOUT</a>
+                {% else %}
+                    <a href="{{ url_for('user_login') }}" class="nav-item">LOGIN</a>
+                {% endif %}
+                
+                <a href="{{ url_for('view_cart') }}" class="cart-icon">
+                    BAG <span>({{ cart_count }})</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <h1>Ancient Wisdom, Modern Healing</h1>
+
+    <div class="gallery">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="{{ url_for('product_detail', product_id=product.id) }}" style="text-decoration: none; color: inherit; display: block;">
+                <img src="{{ url_for('static', filename='images/' + product.image_url) }}" alt="{{ product.name }}">
+                
+                <div style="padding: 15px;">
+                    <span class="dosha-tag">{{ product.dosha_type }}</span>
+                    <h3 style="margin: 10px 0;">{{ product.name }}</h3>
+                    <p style="font-weight: bold; color: #4a5d4e;">₹{{ product.price }}</p>
+                </div>
+            </a>
+
+            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST" style="padding: 0 15px 15px 15px;">
+                <button type="submit" class="add-btn" style="width: 100%;">Add to Bag</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

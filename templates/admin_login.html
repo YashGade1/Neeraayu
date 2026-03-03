@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login | ನೀರಾ_ayu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="admin-login-box">
+        <h2>Admin Access</h2>
+        <form action="/admin/login" method="POST">
+            <input type="text" name="username" placeholder="Username" required class="auth-input">
+            <input type="password" name="password" placeholder="Password" required class="auth-input">
+            <button type="submit" class="add-btn btn-full">LOGIN</button>
+        </form>
+    </div>
+</body>
+</html>

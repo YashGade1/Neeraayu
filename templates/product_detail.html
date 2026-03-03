@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | ನೀರಾ_ayu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="{{ url_for('index') }}">ನೀರಾ_ayu</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">SHOP</a></li>
+                <li><a href="/consultation">CONSULTATION</a></li>
+                <li><a href="/about">ABOUT</a></li>
+            </ul>
+            <div class="nav-utility">
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('user_profile') }}" class="nav-item">Hi, {{ session['user_name'] }}</a>
+                    <a href="{{ url_for('logout') }}" class="nav-item">LOGOUT</a>
+                {% else %}
+                    <a href="{{ url_for('user_login') }}" class="nav-item">LOGIN</a>
+                {% endif %}
+                <a href="{{ url_for('view_cart') }}" class="cart-icon">BAG <span>({{ cart_count }})</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="product-detail-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 50px; max-width: 1200px; margin: auto;">
+        <div class="product-image">
+            <img src="{{ url_for('static', filename='images/' + product.image_url) }}"
+                 style="width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        </div>
+
+        <div class="product-info">
+            <span style="color: #4a5d4e; font-weight: bold; text-transform: uppercase;">{{ product.category }}</span>
+            <h1 style="font-size: 2.5rem; margin: 10px 0;">{{ product.name }}</h1>
+            <p style="font-size: 1.5rem; color: #2c3e50; font-weight: bold;">₹{{ product.price }}</p>
+
+            <div style="margin: 20px 0; padding: 20px; background: #f4f1ea; border-radius: 10px;">
+                <h4 style="margin-top: 0;">Dosha Suitability: <span style="color: #d35400;">{{ product.dosha_type }}</span></h4>
+                <p>{{ product.description }}</p>
+            </div>
+
+            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+                <button type="submit" class="add-btn" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                    ADD TO BAG
+                </button>
+            </form>
+
+            <p style="margin-top: 20px; color: #666; font-size: 0.9rem;">
+                * 100% Organic & Ayurvedic formulation sourced near {{ session.get('district', 'Beed') }}.
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

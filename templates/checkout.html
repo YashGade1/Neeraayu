@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ನೀರಾ_ayu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="checkout-container" style="max-width: 1000px; margin: 40px auto; padding: 20px;">
+        
+        <div class="stepper" style="display: flex; justify-content: center; margin-bottom: 40px; gap: 50px;">
+            <div id="step1-label" style="color: #4a5d4e; font-weight: bold; border-bottom: 2px solid #4a5d4e; padding-bottom: 5px; transition: 0.3s;">1. ADDRESS</div>
+            <div id="step2-label" style="color: #ccc; font-weight: bold; transition: 0.3s;">2. PAYMENT</div>
+            <div id="step3-label" style="color: #ccc; font-weight: bold; transition: 0.3s;">3. CONFIRMATION</div>
+        </div>
+
+        <form action="/place_order" method="POST" id="checkout-form">
+            <div class="checkout-main" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+                
+                <div class="steps-container" style="border: 1px solid #e0d8c3; padding: 30px; border-radius: 2px; background: #fff; box-shadow: 10px 10px 0px #e8f0e9;">
+                    
+                    <div id="section-address" class="checkout-section">
+                        <h3 style="margin-top: 0; color: #4a5d4e;">Contact Details</h3>
+                        <input type="text" name="name" placeholder="Full Name*" required class="auth-input">
+                        <input type="text" name="phone" placeholder="Mobile No*" required class="auth-input">
+
+                        <h3 style="margin-top: 20px; color: #4a5d4e;">Address Details</h3>
+                        <input type="text" name="street" placeholder="Street/House No/Apartment*" required class="auth-input">
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <input type="text" name="taluka" placeholder="Taluka*" required class="auth-input">
+                            <input type="text" name="district" id="district_input" placeholder="District*" required class="auth-input">
+                            <input type="text" name="pincode" id="pincode_input" placeholder="PIN Code (6 Digits)*" maxlength="6" required class="auth-input">
+                            <input type="text" name="state" id="state_input" placeholder="State*" required class="auth-input">
+                        </div>
+                        <div id="pincode-error" style="color: red; font-size: 0.8rem; margin-top: 5px; display: none;"></div>
+                        <button type="button" class="add-btn" style="margin-top: 20px; width: 100%;" onclick="showStep(2)">CONTINUE TO PAYMENT</button>
+                    </div>
+
+                    <div id="section-payment" class="checkout-section" style="display: none;">
+                        <h3 style="margin-top: 0; color: #4a5d4e;">Select Payment Method</h3>
+                        <div style="padding: 20px; background: #fdfaf5; border: 1px solid #e0d8c3; border-radius: 2px;">
+                            <label style="display: block; margin-bottom: 15px; cursor: pointer;">
+                                <input type="radio" name="payment" value="COD" checked> 
+                                <span style="margin-left: 10px; font-weight: bold;">Cash on Delivery (COD)</span>
+                                <p style="margin: 5px 0 0 25px; font-size: 0.8rem; color: #666;">Pay when your Ayurvedic products arrive.</p>
+                            </label>
+                            <hr style="border: 0; border-top: 1px solid #e0d8c3; margin: 15px 0;">
+                            <label style="display: block; cursor: pointer;">
+                                <input type="radio" name="payment" value="UPI"> 
+                                <span style="margin-left: 10px; font-weight: bold;">UPI / Google Pay</span>
+                                <p style="margin: 5px 0 0 25px; font-size: 0.8rem; color: #666;">Fast and secure digital payment.</p>
+                            </label>
+                        </div>
+                        <button type="button" class="add-btn" style="margin-top: 25px; width: 100%;" onclick="showStep(3)">REVIEW ORDER</button>
+                        <p onclick="showStep(1)" style="color: #4a5d4e; cursor: pointer; text-align: center; font-size: 0.9rem; margin-top: 15px; text-decoration: underline;">← Back to Address</p>
+                    </div>
+
+                    <div id="section-review" class="checkout-section" style="display: none;">
+                        <h3 style="margin-top: 0; color: #4a5d4e;">Final Review</h3>
+                        <div style="background: #e8f0e9; padding: 20px; border-radius: 2px; border-left: 5px solid #4a5d4e;">
+                            <p style="margin: 0; font-weight: bold; color: #4a5d4e;">Shipping To:</p>
+                            <p id="review-address-text" style="margin: 5px 0; color: #2d3e50;"></p>
+                            <p id="review-phone-text" style="margin: 0; color: #2d3e50;"></p>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <p style="font-size: 0.9rem; color: #666;">By clicking Place Order, you agree to our terms of service and the holistic wellness journey with ನೀರಾ_ayu.</p>
+                        </div>
+
+                        <button type="submit" class="add-btn" style="margin-top: 20px; width: 100%; background-color: #d35400;">PLACE ORDER</button>
+                        <p onclick="showStep(2)" style="color: #4a5d4e; cursor: pointer; text-align: center; font-size: 0.9rem; margin-top: 15px; text-decoration: underline;">← Back to Payment</p>
+                    </div>
+                </div>
+
+                <div class="order-summary" style="border: 1px solid #e0d8c3; padding: 20px; border-radius: 2px; background: #fff; height: fit-content; position: sticky; top: 100px; box-shadow: 5px 5px 0px #f4f1ea;">
+                    <h4 style="color: #666; margin-top: 0; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;">Price Details ({{ cart_count }} Items)</h4>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span>Total MRP</span>
+                        <span>₹{{ subtotal }}</span>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span>Shipping Fee</span>
+                        <span style="color: #d35400;">+ ₹{{ shipping }}</span>
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                    
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; color: #4a5d4e;">
+                        <span>Total Amount</span>
+                        <span>₹{{ total }}</span>
+                    </div>
+
+                    <!-- Hidden field to send total to backend for order creation -->
+                    <input type="hidden" name="total_val" value="{{ total }}">
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <script>
+    function showStep(step) {
+        // Validation for Step 1 before proceeding
+        if (step === 2) {
+            const name = document.getElementsByName('name')[0].value;
+            const phone = document.getElementsByName('phone')[0].value;
+            const pin = document.getElementById('pincode_input').value;
+            const district = document.getElementById('district_input').value;
+            const state = document.getElementById('state_input').value;
+            
+            if (!name || !phone || pin.length !== 6 || !/^\d{6}$/.test(pin) || !district || !state) {
+                alert("Please fill in all required contact and address details correctly. PIN code must be exactly 6 digits.");
+                return;
+            }
+        }
+
+        // Hide all sections
+        document.getElementById('section-address').style.display = 'none';
+        document.getElementById('section-payment').style.display = 'none';
+        document.getElementById('section-review').style.display = 'none';
+
+        // Reset Header Label Styles
+        const labels = ['step1-label', 'step2-label', 'step3-label'];
+        labels.forEach(id => {
+            document.getElementById(id).style.color = '#ccc';
+            document.getElementById(id).style.borderBottom = 'none';
+        });
+
+        // Show specific section and set header as active
+        if (step === 1) {
+            document.getElementById('section-address').style.display = 'block';
+            setActiveLabel('step1-label');
+        } 
+        else if (step === 2) {
+            document.getElementById('section-payment').style.display = 'block';
+            setActiveLabel('step2-label');
+        } 
+        else if (step === 3) {
+            // Populate Step 3 Review Data from inputs
+            const street = document.getElementsByName('street')[0].value;
+            const taluka = document.getElementsByName('taluka')[0].value;
+            const district = document.getElementsByName('district')[0].value;
+            const phoneVal = document.getElementsByName('phone')[0].value;
+
+            document.getElementById('review-address-text').innerText = `${street}, ${taluka}, ${district}`;
+            document.getElementById('review-phone-text').innerText = `Phone: ${phoneVal}`;
+
+            document.getElementById('section-review').style.display = 'block';
+            setActiveLabel('step3-label');
+        }
+        
+        // Scroll to top of form for better UX
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setActiveLabel(id) {
+        document.getElementById(id).style.color = '#4a5d4e';
+        document.getElementById(id).style.borderBottom = '2px solid #4a5d4e';
+    }
+
+    // PIN code auto-fill logic
+    document.getElementById('pincode_input').addEventListener('input', function() {
+        const pincode = this.value;
+        const errorDiv = document.getElementById('pincode-error');
+        const districtInput = document.getElementById('district_input');
+        const stateInput = document.getElementById('state_input');
+
+        if (pincode.length === 6 && /^\d{6}$/.test(pincode)) {
+            errorDiv.style.display = 'none';
+            fetch(`/get_pincode_details/${pincode}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        districtInput.value = data.district;
+                        stateInput.value = data.state;
+                        districtInput.readOnly = true;
+                        stateInput.readOnly = true;
+                        errorDiv.style.display = 'none';
+                    } else {
+                        errorDiv.innerText = data.message;
+                        errorDiv.style.display = 'block';
+                        districtInput.value = '';
+                        stateInput.value = '';
+                        districtInput.readOnly = false;
+                        stateInput.readOnly = false;
+                    }
+                })
+                .catch(err => {
+                    console.error('Error fetching PIN code details:', err);
+                    errorDiv.innerText = "Connection error. Please enter District and State manually.";
+                    errorDiv.style.display = 'block';
+                    districtInput.readOnly = false;
+                    stateInput.readOnly = false;
+                });
+        } else if (pincode.length > 0 && (pincode.length < 6 || !/^\d+$/.test(pincode))) {
+            errorDiv.innerText = "PIN Code must be 6 digits.";
+            errorDiv.style.display = 'block';
+            districtInput.readOnly = false;
+            stateInput.readOnly = false;
+        } else {
+            errorDiv.style.display = 'none';
+            districtInput.readOnly = false;
+            stateInput.readOnly = false;
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<div class="auth-container" style="text-align: center; max-width: 600px;">
+    <div style="font-size: 50px; color: #4a5d4e;">✔</div>
+    <h2>Order Confirmed!</h2>
+    <p>Namaste, your wellness journey has begun.</p>
+    
+    <div style="background: #fdfaf5; border: 1px solid #e0d8c3; padding: 20px; margin: 20px 0; text-align: left;">
+        <p><strong>Order ID:</strong> #{{ order_id }}</p>
+        <p><strong>Estimated Delivery:</strong> 3-5 Business Days</p>
+        <p><strong>Shipping to:</strong> {{ taluka }}, {{ district }}</p>
+    </div>
+
+    <a href="/track_order/{{ order_id }}" class="add-btn" style="text-decoration: none; display: block;">TRACK YOUR ORDER</a>
+    <br>
+    <a href="/" style="color: #4a5d4e; text-decoration: none; font-size: 0.9rem;">Back to Shop</a>
+</div>

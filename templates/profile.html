@@ -1,0 +1,41 @@
+<div class="auth-container" style="max-width: 900px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2 style="margin: 0;">My Account</h2>
+        <p>Namaste, <strong>{{ session['user_name'] }}</strong></p>
+    </div>
+
+    <h3>Your Order History</h3>
+    {% if orders %}
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="background: #fdfaf5; border-bottom: 2px solid #e0d8c3;">
+                    <th style="padding: 12px; text-align: left;">Order ID</th>
+                    <th style="padding: 12px; text-align: left;">Date</th>
+                    <th style="padding: 12px; text-align: left;">Status</th>
+                    <th style="padding: 12px; text-align: left;">Total</th>
+                    <th style="padding: 12px; text-align: center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px;">#{{ order.id }}</td>
+                    <td style="padding: 12px;">{{ order.created_at.strftime('%d %b, %Y') }}</td>
+                    <td style="padding: 12px;">
+                        <span class="dosha-tag" style="background: {{ '#e8f0e9' if order.status == 'Delivered' else '#f3e5ab' }};">
+                            {{ order.status }}
+                        </span>
+                    </td>
+                    <td style="padding: 12px;">₹{{ order.total_amount }}</td>
+                    <td style="padding: 12px; text-align: center;">
+                        <a href="/track_order/{{ order.id }}" style="color: #4a5d4e; font-weight: bold; text-decoration: none;">Track →</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align: center; color: #666; padding: 40px;">You haven't placed any orders yet.</p>
+        <a href="/" class="add-btn" style="display: block; text-align: center; text-decoration: none;">Start Shopping</a>
+    {% endif %}
+</div>
